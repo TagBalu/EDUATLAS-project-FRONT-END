@@ -1,11 +1,12 @@
 import React from "react";
+import "../Style/NotFound.scss";
 
 const NotFound = () => {
   return (
     <div>
       <h1>404 - Page Not Found</h1>
-      <p>The page you are looking for does not exist.</p>
-      <a href="/">Go back to Homepage</a>
+      <p>La paggina che stai cercando non esiste.</p>
+      <a href="/">Premi per tornare Home</a>
     </div>
   );
 };
