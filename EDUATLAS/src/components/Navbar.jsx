@@ -45,13 +45,11 @@ const Navbar = () => {
           </ul>
           <div className="d-flex align-items-center">
             <i className="bi bi-globe me-2"></i>
-            {/* Selettore lingua */}
             <select className="form-select me-3" style={{ width: "70px" }}>
               <option value="en">EN</option>
               <option value="it">IT</option>
               <option value="es">ES</option>
             </select>
-            {/* Bottone login */}
             <button className="btn btn-primary">Login</button>
           </div>
         </div>
