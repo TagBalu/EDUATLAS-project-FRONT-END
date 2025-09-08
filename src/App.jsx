@@ -8,6 +8,7 @@ import NotFound from "./components/NotFound";
 import "./Style/Footer.scss";
 import "./Style/Navbar.scss";
 import "./Style/index.scss";
+import "./Style/NotFound.scss";
 
 function App() {
   return (
