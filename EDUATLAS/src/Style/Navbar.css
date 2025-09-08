@@ -1,0 +1,80 @@
+/* Stile generale della navbar */
+.navbar {
+  background-color: #fbfbfe;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  transition: background-color 0.3s ease;
+}
+
+/* Cambia il colore di sfondo quando si scorre */
+.navbar.sticky-top {
+  background-color: #ffffff;
+}
+
+/* logo */
+
+.navbar-brand {
+  display: flex;
+  align-items: center;
+}
+.navbar-brand img {
+  margin-right: 10px;
+}
+
+/* link */
+.nav-link {
+  color: #333;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.nav-link:hover {
+  color: #007bff;
+}
+
+/* link attivo */
+.nav-link.active {
+  color: #007bff;
+  font-weight: bold;
+}
+
+/* pulsante toggle */
+.navbar-toggler {
+  border: none;
+}
+
+.navbar-toggler-icon {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cpath stroke='rgba%280, 0, 0, 0.5%29' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3E%3C/svg%3E");
+}
+
+/* Centrare le voci del menu */
+.navbar-nav {
+  text-align: center;
+}
+
+/* selettore lingua */
+.form-select {
+  font-size: 14px;
+}
+
+/*pulsante login */
+.btn {
+  font-size: 14px;
+  padding: 5px 15px;
+}
+
+/* Icona del globo */
+.bi-globe {
+  font-size: 18px;
+  color: #333;
+}
+
+/* Stile per dispositivi mobili */
+@media (max-width: 768px) {
+  .navbar-nav {
+    text-align: center;
+  }
+
+  .nav-item {
+    margin-bottom: 10px;
+  }
+}
