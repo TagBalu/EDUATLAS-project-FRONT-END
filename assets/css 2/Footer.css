@@ -1,0 +1,39 @@
+@charset "UTF-8";
+/* Stile generale del footer */
+.footer {
+  background-color: #0975f2; /* Colore di sfondo */
+  color: #ffffff; /* Colore delle scritte */
+  padding: 20px 0;
+}
+
+/* Stile per i titoli */
+.footer h5 {
+  color: #ffffff;
+  font-weight: bold;
+  margin-bottom: 15px;
+}
+
+/* Stile per i link */
+.footer a {
+  color: #ffffff;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.footer a:hover {
+  color: #d1e9ff; /* Colore più chiaro al passaggio del mouse */
+}
+
+/* Stile per il bordo superiore */
+.footer .text-center {
+  border-top: 1px solid #ffffff;
+  padding-top: 10px;
+  margin-top: 20px;
+}
+
+/* Stile per dispositivi mobili */
+@media (max-width: 768px) {
+  .footer {
+    text-align: center;
+  }
+}/*# sourceMappingURL=Footer.css.map */
