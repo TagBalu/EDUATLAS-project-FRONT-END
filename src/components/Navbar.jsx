@@ -7,6 +7,7 @@ import "bootstrap-icons/font/bootstrap-icons.css";
 const Navbar = () => {
   const location = useLocation();
   console.log("LOCATION", location);
+
   return (
     <nav className="navbar navbar-expand-lg sticky-top ">
       <div className="container-fluid">
