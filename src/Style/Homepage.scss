@@ -1,33 +1,175 @@
 // Stile generale della homepage
 .homepage {
-  padding: 0; /* Rimuove il padding per allineare l'immagine alla navbar */
+  padding: 20px;
   font-family: Arial, sans-serif;
   color: #333;
 
   .header {
     position: relative;
     text-align: center;
-    margin-bottom: 30px;
+    margin-bottom: 40px;
 
     .header-image {
       width: 100%;
-      height: calc(100vh - 70px); /* Altezza dinamica: 100% della viewport meno la navbar */
+      height: 60vh;
       object-fit: cover;
-      border-radius: 0; /* Rimuove i bordi arrotondati */
+      border-radius: 10px;
     }
 
     .header-text {
       position: absolute;
-      bottom: 20px; /* Posiziona il testo a 20px dal bordo inferiore */
-      left: 20px; /* Posiziona il testo a 20px dal bordo sinistro */
+      bottom: 30px;
+      left: 30px;
       color: white;
-      font-size: 2.5rem;
+      font-size: 2rem;
       font-weight: bold;
       text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.7);
     }
   }
 
+  // Contenitore per ricerca e statistiche globali
+  .search-and-stats {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin: 40px auto;
+    padding: 20px;
+    gap: 30px;
+
+    .search-section,
+    .global-stats {
+      flex: 1;
+      max-width: 45%;
+      background-color: #f9f9f9;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    }
+
+    .divider {
+      width: 2px;
+      background-color: #bdc3c7;
+      height: auto;
+      margin: 0 10px;
+    }
+  }
+
+  // Sezione di ricerca
+  .search-section {
+    text-align: center;
+
+    h2 {
+      font-size: 1.5rem;
+      color: #2c3e50;
+      margin-bottom: 15px;
+    }
+
+    input {
+      padding: 8px;
+      width: 90%;
+      border: 1px solid #bdc3c7;
+      border-radius: 5px;
+      font-size: 14px;
+      background-color: #ecf0f1;
+      color: #2c3e50;
+      transition: all 0.3s ease;
+
+      &:focus {
+        outline: none;
+        border-color: #3498db;
+        box-shadow: 0 0 5px rgba(52, 152, 219, 0.5);
+      }
+    }
+
+    .search-results {
+      margin-top: 15px;
+      text-align: left;
+
+      p {
+        padding: 8px;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        background-color: #f9f9f9;
+        margin-bottom: 5px;
+        cursor: pointer;
+        font-size: 14px;
+        transition: all 0.3s ease;
+
+        &:hover {
+          background-color: #3498db;
+          color: white;
+        }
+      }
+    }
+  }
+
+  // Sezione di statistiche globali
+  .global-stats {
+    text-align: center;
+
+    h2 {
+      font-size: 1.5rem;
+      color: #2c3e50;
+      margin-bottom: 15px;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+
+      li {
+        font-size: 1rem;
+        color: #34495e;
+        margin-bottom: 10px;
+        font-weight: bold;
+
+        &:before {
+          content: "• ";
+          color: #3498db;
+        }
+      }
+    }
+  }
+
+  // Sezione di confronti popolari
+  .popular-comparisons {
+    margin: 40px auto;
+    text-align: center;
+
+    h2 {
+      font-size: 1.5rem;
+      color: #2c3e50;
+      margin-bottom: 20px;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+
+      li {
+        font-size: 1rem;
+        color: #34495e;
+        margin-bottom: 10px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: all 0.3s ease;
+
+        &:hover {
+          color: #3498db;
+        }
+      }
+    }
+  }
+
   // Sezione di selezione dei paesi
+  .country-selection-title {
+    text-align: center;
+    font-size: 1.5rem;
+    color: #2c3e50;
+    margin-bottom: 20px;
+    font-weight: bold;
+  }
+
   .country-selection {
     display: flex;
     justify-content: center;
@@ -37,13 +179,14 @@
     label {
       font-weight: bold;
       color: #34495e;
+      text-align: center;
     }
 
     select {
-      padding: 10px;
+      padding: 8px;
       border: 1px solid #bdc3c7;
       border-radius: 5px;
-      font-size: 16px;
+      font-size: 14px;
       background-color: #ecf0f1;
       color: #2c3e50;
       cursor: pointer;
@@ -68,9 +211,9 @@
       color: #fff;
 
       th {
-        padding: 15px;
+        padding: 12px;
         text-align: left;
-        font-size: 18px;
+        font-size: 14px;
       }
     }
 
@@ -86,14 +229,48 @@
       }
 
       td {
-        padding: 12px;
+        padding: 10px;
         border: 1px solid #ddd;
-        font-size: 16px;
+        font-size: 14px;
       }
 
       td:first-child {
         font-weight: bold;
         color: #34495e;
+      }
+    }
+  }
+
+  // Sezione di confronti popolari
+  .popular-comparisons {
+    margin: 40px auto;
+    text-align: center;
+    background-color: #f9f9f9;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+
+    h2 {
+      font-size: 1.5rem;
+      color: #2c3e50;
+      margin-bottom: 20px;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+
+      li {
+        font-size: 1rem;
+        color: #34495e;
+        margin-bottom: 10px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: all 0.3s ease;
+
+        &:hover {
+          color: #3498db;
+        }
       }
     }
   }
