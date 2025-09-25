@@ -52,7 +52,9 @@ const Navbar = () => {
               <option value="it">IT</option>
               <option value="es">ES</option>
             </select>
-            <button className="btn btn-primary">Login</button>
+            <Link to="/login">
+              <button className="btn btn-primary">Login</button>
+            </Link>
           </div>
         </div>
       </div>
