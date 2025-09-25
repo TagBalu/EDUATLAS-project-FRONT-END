@@ -33,7 +33,7 @@ const Home = () => {
     <div className="homepage">
       <div className="header">
         <img src={pexelsImage} alt="EduAtlas" className="header-image" />
-        <h1 className="header-text">Welcome to EduAtlas</h1>
+        <h1 className="header-text">Welcome to EduAtlas the bridge that connect universities</h1>
       </div>
       {error && <p className="error-message">Errore: {error}</p>}
       <div className="country-selection">
