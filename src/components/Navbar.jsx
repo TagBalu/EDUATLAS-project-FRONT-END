@@ -6,7 +6,13 @@ import "bootstrap-icons/font/bootstrap-icons.css";
 
 const Navbar = () => {
   const location = useLocation();
-  console.log("LOCATION", location);
+
+  const handleHomeClick = (e) => {
+    if (location.pathname === "/") {
+      e.preventDefault(); // Previene la navigazione se sei già su Home
+      window.location.reload(); // Ricarica la pagina
+    }
+  };
 
   return (
     <nav className="navbar navbar-expand-lg sticky-top ">
@@ -30,7 +36,7 @@ const Navbar = () => {
           <ul className="navbar-nav mx-auto">
             {/* Centra le scritte */}
             <li className="nav-item">
-              <Link className="nav-link active" aria-current="page" to="/">
+              <Link className="nav-link active" aria-current="page" to="/" onClick={handleHomeClick}>
                 Home
               </Link>
             </li>

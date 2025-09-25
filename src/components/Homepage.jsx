@@ -1,46 +1,45 @@
 import React, { useState, useEffect, useCallback } from "react";
-import axios from "axios"; // Importa Axios
+import axios from "axios";
+import "../Style/Homepage.scss";
+import pexelsImage from "../assets/bridge.jpg";
 
 const Home = () => {
-  const [paesi, setPaesi] = useState([]); // Stato per memorizzare i dati dei paesi
-  const [error, setError] = useState(null); // Stato per gestire eventuali errori
-  const [paese1, setPaese1] = useState(null); // Primo paese selezionato
-  const [paese2, setPaese2] = useState(null); // Secondo paese selezionato
+  const [paesi, setPaesi] = useState([]);
+  const [error, setError] = useState(null);
+  const [paese1, setPaese1] = useState(null);
+  const [paese2, setPaese2] = useState(null);
 
-  // Usa useCallback per memorizzare la funzione fetchPaesi
   const fetchPaesi = useCallback(async () => {
     try {
       const response = await axios.get("http://localhost:3001/paesi", {
         headers: {
-          Accept: "application/json" // Specifica che accetti solo JSON
+          Accept: "application/json"
         }
       });
-      console.log("Dati ricevuti:", response.data);
-      setPaesi(response.data); // Aggiorna lo stato con i dati ricevuti
+      setPaesi(response.data);
     } catch (err) {
-      console.error("Errore:", err.message);
-      setError(err.message); // Gestisce eventuali errori
+      setError(err.message);
     }
-  }, []); // L'array vuoto assicura che la funzione non venga ricreata
+  }, []);
 
-  // Effettua la chiamata API al caricamento del componente
   useEffect(() => {
     fetchPaesi();
-  }, [fetchPaesi]); // Dipendenza su fetchPaesi
+  }, [fetchPaesi]);
 
-  // Trova i dettagli dei paesi selezionati
   const paeseDettagli1 = paesi.find((paese) => paese.nome === paese1);
   const paeseDettagli2 = paesi.find((paese) => paese.nome === paese2);
 
   return (
-    <div style={{ padding: "20px" }}>
-      <h1>Welcome to EduAtlas</h1>
-      {error && <p style={{ color: "red" }}>Errore: {error}</p>} {/* Mostra eventuali errori */}
-      {/* Selezione dei paesi */}
-      <div style={{ marginBottom: "20px" }}>
+    <div className="homepage">
+      <div className="header">
+        <img src={pexelsImage} alt="EduAtlas" className="header-image" />
+        <h1 className="header-text">Welcome to EduAtlas</h1>
+      </div>
+      {error && <p className="error-message">Errore: {error}</p>}
+      <div className="country-selection">
         <label>
           Seleziona il primo paese:
-          <select value={paese1 || ""} onChange={(e) => setPaese1(e.target.value)} style={{ marginLeft: "10px", marginRight: "20px" }}>
+          <select value={paese1 || ""} onChange={(e) => setPaese1(e.target.value)}>
             <option value="">-- Seleziona un paese --</option>
             {paesi.map((paese) => (
               <option key={paese.nome} value={paese.nome}>
@@ -49,10 +48,9 @@ const Home = () => {
             ))}
           </select>
         </label>
-
         <label>
           Seleziona il secondo paese:
-          <select value={paese2 || ""} onChange={(e) => setPaese2(e.target.value)} style={{ marginLeft: "10px" }}>
+          <select value={paese2 || ""} onChange={(e) => setPaese2(e.target.value)}>
             <option value="">-- Seleziona un paese --</option>
             {paesi.map((paese) => (
               <option key={paese.nome} value={paese.nome}>
@@ -62,9 +60,8 @@ const Home = () => {
           </select>
         </label>
       </div>
-      {/* Tabella di confronto */}
       {paese1 && paese2 && (
-        <table border="1" style={{ width: "100%", textAlign: "left", marginTop: "20px" }}>
+        <table>
           <thead>
             <tr>
               <th>Caratteristica</th>
@@ -73,6 +70,11 @@ const Home = () => {
             </tr>
           </thead>
           <tbody>
+            <tr>
+              <td>Nome</td>
+              <td>{paeseDettagli1?.nome || "N/A"}</td>
+              <td>{paeseDettagli2?.nome || "N/A"}</td>
+            </tr>
             <tr>
               <td>Anni di scuola obbligatoria</td>
               <td>{paeseDettagli1?.anniScuolaObbligatoria || "N/A"}</td>
