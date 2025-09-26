@@ -29,7 +29,6 @@ const LoginPage = () => {
       // Salva il token nel localStorage
       if (data.token) {
         localStorage.setItem("token", data.token);
-        console.log("Token salvato nel localStorage:", data.token);
       }
 
       // Reindirizza alla pagina AdminPage
