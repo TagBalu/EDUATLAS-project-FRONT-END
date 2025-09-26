@@ -8,9 +8,9 @@ const Home = () => {
   const [error, setError] = useState(null);
   const [paese1, setPaese1] = useState(null);
   const [paese2, setPaese2] = useState(null);
-  const [searchTerm, setSearchTerm] = useState(""); // Stato per la ricerca
-  const [selectedPaese, setSelectedPaese] = useState(null); // Stato per il paese selezionato
-  const [popularComparisons, setPopularComparisons] = useState([]); // Stato per i confronti popolari
+  const [searchTerm, setSearchTerm] = useState(""); 
+  const [selectedPaese, setSelectedPaese] = useState(null); 
+  const [popularComparisons, setPopularComparisons] = useState([]); 
 
   // Funzione per recuperare i dati dei paesi dal database
   const fetchPaesi = useCallback(async () => {
