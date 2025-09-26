@@ -7,6 +7,7 @@ import User from "./components/User";
 import NotFound from "./components/NotFound";
 import LoginPage from "./components/LoginPage";
 import AdminPage from "./components/AdminPage";
+import "bootstrap/dist/js/bootstrap.bundle.min.js";
 import "./Style/Footer.scss";
 import "./Style/Navbar.scss";
 import "./Style/index.scss";
