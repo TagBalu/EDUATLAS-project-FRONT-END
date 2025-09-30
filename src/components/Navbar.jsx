@@ -1,11 +1,29 @@
-import React from "react";
-import { Link, useLocation } from "react-router-dom"; // Importa Link
+import React, { useState, useEffect } from "react";
+import { Link, useLocation, useNavigate } from "react-router-dom"; // Importa Link e useNavigate
 import logo from "../assets/smallLogo.png";
 import "bootstrap/dist/css/bootstrap.min.css";
 import "bootstrap-icons/font/bootstrap-icons.css";
 
 const Navbar = () => {
   const location = useLocation();
+  const navigate = useNavigate();
+  const [isLoggedIn, setIsLoggedIn] = useState(false); // Stato per gestire il login/logout
+
+  // Controlla se l'utente è loggato al caricamento della pagina
+  useEffect(() => {
+    const token = localStorage.getItem("token");
+    if (token) {
+      setIsLoggedIn(true);
+    }
+  }, []);
+
+  // Funzione per gestire il logout
+  const handleLogout = () => {
+    localStorage.removeItem("token"); // Rimuove il token di autenticazione
+    setIsLoggedIn(false); // Aggiorna lo stato
+    alert("Sei stato disconnesso.");
+    navigate("/login"); // Reindirizza alla pagina di login
+  };
 
   const handleHomeClick = (e) => {
     if (location.pathname === "/") {
@@ -58,9 +76,15 @@ const Navbar = () => {
               <option value="it">IT</option>
               <option value="es">ES</option>
             </select>
-            <Link to="/login">
-              <button className="btn btn-primary">Login</button>
-            </Link>
+            {isLoggedIn ? (
+              <button className="btn btn-danger" onClick={handleLogout}>
+                Logout
+              </button>
+            ) : (
+              <Link to="/login">
+                <button className="btn btn-primary">Login</button>
+              </Link>
+            )}
           </div>
         </div>
       </div>

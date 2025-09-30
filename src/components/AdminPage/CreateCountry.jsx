@@ -5,19 +5,25 @@ const CreateCountry = () => {
   const [newCountry, setNewCountry] = useState({
     nome: "",
     anniScuolaObbligatoria: "",
+    scalaTipo: "NUMERICO", // Scala predefinita
+    durataBaseanni: "",
+    creditiPerAnno: "",
+    livelloEQF: "",
     votoA: "",
     votoB: "",
     votoC: "",
     votoDE: "",
-    votoF: "",
-    scalaTipo: "",
-    durataBaseanni: "",
-    creditiPerAnno: "",
-    livelloEQF: ""
+    votoF: ""
   });
   const [successMessage, setSuccessMessage] = useState("");
   const [errorMessage, setErrorMessage] = useState("");
   const [isLoading, setIsLoading] = useState(false);
+
+  // Funzione per aggiornare i campi del form
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setNewCountry((prev) => ({ ...prev, [name]: value }));
+  };
 
   // Funzione per creare un nuovo paese
   const handleCreateCountry = async (e) => {
@@ -29,30 +35,39 @@ const CreateCountry = () => {
       return;
     }
 
+    if (!newCountry.votoA || !newCountry.votoB || !newCountry.votoC || !newCountry.votoDE || !newCountry.votoF) {
+      setErrorMessage("Tutti i campi dei voti devono essere compilati.");
+      return;
+    }
+
     setErrorMessage("");
     setSuccessMessage("");
     setIsLoading(true);
 
     try {
-      const response = await axios.post("http://localhost:3001/paesi/create", newCountry, {
+      const response = await axios.post("http://localhost:3001/paesi", newCountry, {
         headers: {
           Authorization: `Bearer ${localStorage.getItem("token")}`
         }
       });
       if (response.status === 201) {
         setSuccessMessage("Paese creato con successo!");
+        // Mostra un alert per notificare il successo
+        window.alert("Paese creato con successo!");
+
+        window.location.reloas();
         setNewCountry({
           nome: "",
           anniScuolaObbligatoria: "",
+          scalaTipo: "NUMERICO",
+          durataBaseanni: "",
+          creditiPerAnno: "",
+          livelloEQF: "",
           votoA: "",
           votoB: "",
           votoC: "",
           votoDE: "",
-          votoF: "",
-          scalaTipo: "",
-          durataBaseanni: "",
-          creditiPerAnno: "",
-          livelloEQF: ""
+          votoF: ""
         });
       }
     } catch (error) {
@@ -60,12 +75,6 @@ const CreateCountry = () => {
     } finally {
       setIsLoading(false);
     }
-  };
-
-  // Funzione per aggiornare i campi del form
-  const handleChange = (e) => {
-    const { name, value } = e.target;
-    setNewCountry((prev) => ({ ...prev, [name]: value }));
   };
 
   return (
@@ -89,54 +98,11 @@ const CreateCountry = () => {
           onChange={handleChange}
           style={{ padding: "8px", width: "100%", marginBottom: "10px" }}
         />
-        <input
-          type="text"
-          name="votoA"
-          placeholder="Voto A (es. 90-100)"
-          value={newCountry.votoA}
-          onChange={handleChange}
-          style={{ padding: "8px", width: "100%", marginBottom: "10px" }}
-        />
-        <input
-          type="text"
-          name="votoB"
-          placeholder="Voto B (es. 80-89)"
-          value={newCountry.votoB}
-          onChange={handleChange}
-          style={{ padding: "8px", width: "100%", marginBottom: "10px" }}
-        />
-        <input
-          type="text"
-          name="votoC"
-          placeholder="Voto C (es. 70-79)"
-          value={newCountry.votoC}
-          onChange={handleChange}
-          style={{ padding: "8px", width: "100%", marginBottom: "10px" }}
-        />
-        <input
-          type="text"
-          name="votoDE"
-          placeholder="Voto D/E (es. 60-69)"
-          value={newCountry.votoDE}
-          onChange={handleChange}
-          style={{ padding: "8px", width: "100%", marginBottom: "10px" }}
-        />
-        <input
-          type="text"
-          name="votoF"
-          placeholder="Voto F (es. 0-59)"
-          value={newCountry.votoF}
-          onChange={handleChange}
-          style={{ padding: "8px", width: "100%", marginBottom: "10px" }}
-        />
-        <input
-          type="text"
-          name="scalaTipo"
-          placeholder="Tipo di scala (es. NUMERICA)"
-          value={newCountry.scalaTipo}
-          onChange={handleChange}
-          style={{ padding: "8px", width: "100%", marginBottom: "10px" }}
-        />
+        <select name="scalaTipo" value={newCountry.scalaTipo} onChange={handleChange} style={{ padding: "8px", width: "100%", marginBottom: "10px" }}>
+          <option value="NUMERICO">Numerica</option>
+          <option value="LETTERALE">Letterale</option>
+          <option value="PERCENTUALE">Percentuale</option>
+        </select>
         <input
           type="number"
           name="durataBaseanni"
@@ -161,6 +127,49 @@ const CreateCountry = () => {
           onChange={handleChange}
           style={{ padding: "8px", width: "100%", marginBottom: "10px" }}
         />
+
+        {/* Campi per i voti */}
+        <input
+          type="text"
+          name="votoA"
+          placeholder="Voto A"
+          value={newCountry.votoA}
+          onChange={handleChange}
+          style={{ padding: "8px", width: "100%", marginBottom: "10px" }}
+        />
+        <input
+          type="text"
+          name="votoB"
+          placeholder="Voto B"
+          value={newCountry.votoB}
+          onChange={handleChange}
+          style={{ padding: "8px", width: "100%", marginBottom: "10px" }}
+        />
+        <input
+          type="text"
+          name="votoC"
+          placeholder="Voto C"
+          value={newCountry.votoC}
+          onChange={handleChange}
+          style={{ padding: "8px", width: "100%", marginBottom: "10px" }}
+        />
+        <input
+          type="text"
+          name="votoDE"
+          placeholder="Voto D/E"
+          value={newCountry.votoDE}
+          onChange={handleChange}
+          style={{ padding: "8px", width: "100%", marginBottom: "10px" }}
+        />
+        <input
+          type="text"
+          name="votoF"
+          placeholder="Voto F"
+          value={newCountry.votoF}
+          onChange={handleChange}
+          style={{ padding: "8px", width: "100%", marginBottom: "10px" }}
+        />
+
         <button
           type="submit"
           style={{

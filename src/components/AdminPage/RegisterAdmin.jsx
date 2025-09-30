@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import axios from "axios";
+import "../../Style/RegisterAdmin.scss";
 
 const RegisterAdmin = () => {
   const [newAdmin, setNewAdmin] = useState({
@@ -28,8 +29,7 @@ const RegisterAdmin = () => {
   };
 
   return (
-    <div>
-      <h2>Registra un nuovo admin</h2>
+    <div className="register-admin-container">
       <form onSubmit={handleRegisterAdmin}>
         <input type="text" placeholder="Username" value={newAdmin.username} onChange={(e) => setNewAdmin({ ...newAdmin, username: e.target.value })} required />
         <input

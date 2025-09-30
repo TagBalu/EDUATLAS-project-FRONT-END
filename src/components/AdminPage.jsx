@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import AdminList from "./AdminPage/AdminList";
 import RegisterAdmin from "./AdminPage/RegisterAdmin";
 import SearchAdmin from "./AdminPage/SearchAdmin";
-import SearchCountry from "./AdminPage/SearchCountry";
+import TuttiPaesi from "./AdminPage/TuttiPaesi";
 import CreateCountry from "./AdminPage/CreateCountry";
 import "../Style/AdminPage.scss";
 
@@ -19,8 +19,8 @@ const AdminPage = () => {
         return <RegisterAdmin />;
       case "searchAdmin":
         return <SearchAdmin />;
-      case "searchCountry":
-        return <SearchCountry />;
+      case "tuttiPaesi":
+        return <TuttiPaesi />;
       case "createCountry":
         return <CreateCountry />;
       default:
@@ -45,7 +45,7 @@ const AdminPage = () => {
                 <button onClick={() => setActiveComponent("searchAdmin")}>Cerca Admin</button>
               </li>
               <li>
-                <button onClick={() => setActiveComponent("searchCountry")}>Cerca Paese</button>
+                <button onClick={() => setActiveComponent("tuttiPaesi")}>Tutti Paesi</button>
               </li>
               <li>
                 <button onClick={() => setActiveComponent("createCountry")}>Crea Paese</button>
