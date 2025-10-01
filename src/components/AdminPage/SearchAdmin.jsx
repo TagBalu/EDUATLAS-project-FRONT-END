@@ -101,6 +101,7 @@ const SearchAdmin = ({ fetchAllAdmins }) => {
           </p>
           <button
             onClick={handleDeleteAdmin}
+            disabled={isLoading}
             style={{
               marginTop: "10px",
               padding: "10px 20px",
@@ -108,7 +109,7 @@ const SearchAdmin = ({ fetchAllAdmins }) => {
               color: "white",
               border: "none",
               borderRadius: "5px",
-              cursor: "pointer"
+              cursor: isLoading ? "not-allowed" : "pointer"
             }}
           >
             {isLoading ? "Eliminazione..." : "Elimina Admin"}
