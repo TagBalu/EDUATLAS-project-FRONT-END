@@ -52,15 +52,12 @@ const CreateCountry = () => {
           Authorization: `Bearer ${localStorage.getItem("token")}`
         }
       });
+
       if (response.status === 201) {
         setSuccessMessage("Paese creato con successo!");
         setShowStickyAlert(true); // Mostra l'alert sticky
 
-        // Nascondi l'alert sticky dopo 5 secondi
-        setTimeout(() => {
-          setShowStickyAlert(false);
-        }, 5000);
-
+        // Resetta i campi del form
         setNewCountry({
           nome: "",
           anniScuolaObbligatoria: "",
@@ -74,6 +71,12 @@ const CreateCountry = () => {
           votoDE: "",
           votoF: ""
         });
+
+        // Mostra l'alert per 3 secondi e ricarica la pagina
+        setTimeout(() => {
+          setShowStickyAlert(false);
+          window.location.reload(); // Ricarica la pagina
+        }, 3000);
       }
     } catch (error) {
       setErrorMessage(error.response?.data?.message || "Errore durante la creazione del paese.");
@@ -112,7 +115,7 @@ const CreateCountry = () => {
         />
         <select name="scalaTipo" value={newCountry.scalaTipo} onChange={handleChange} style={{ padding: "8px", width: "100%", marginBottom: "10px" }}>
           <option value="NUMERICO">Numerica</option>
-          <option value="LETTERALE">Letterale</option>
+          <option value="LETTERE">Lettere</option>
           <option value="PERCENTUALE">Percentuale</option>
         </select>
         <input

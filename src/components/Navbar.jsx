@@ -21,10 +21,10 @@ const Navbar = () => {
   const handleLogout = () => {
     localStorage.removeItem("token");
     setIsLoggedIn(false);
-    console.log("Stato isLoggedIn:", isLoggedIn); // Controlla se lo stato viene aggiornato
     alert("Sei stato disconnesso.");
     navigate("/login");
   };
+
   const handleHomeClick = (e) => {
     if (location.pathname === "/") {
       e.preventDefault(); // Previene la navigazione se sei già su Home
@@ -52,7 +52,6 @@ const Navbar = () => {
         </button>
         <div className="collapse navbar-collapse" id="navbarNav">
           <ul className="navbar-nav mx-auto">
-            {/* Centra le scritte */}
             <li className="nav-item">
               <Link className="nav-link active" aria-current="page" to="/" onClick={handleHomeClick}>
                 Home
@@ -68,6 +67,14 @@ const Navbar = () => {
                 Contact
               </Link>
             </li>
+            {/* Mostra il pulsante Admin solo se l'utente è loggato */}
+            {isLoggedIn && (
+              <li className="nav-item">
+                <Link className="nav-link" to="/admin">
+                  AdminPage
+                </Link>
+              </li>
+            )}
           </ul>
           <div className="d-flex align-items-center">
             <i className="bi bi-globe me-2"></i>
