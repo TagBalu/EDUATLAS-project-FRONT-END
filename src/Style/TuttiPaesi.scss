@@ -22,11 +22,19 @@
     }
   }
 
+  // Contenitore della tabella (per scorrimento orizzontale su schermi piccoli)
+  .table-container {
+    width: 100%;
+    overflow-x: auto; // Abilita lo scorrimento orizzontale
+    -webkit-overflow-scrolling: touch; // Migliora lo scorrimento su dispositivi mobili
+  }
+
   // Tabella dei paesi
   table {
     width: 100%;
     border-collapse: collapse;
     margin-top: 20px;
+    min-width: 600px; // Mantieni una larghezza minima per la tabella
 
     thead {
       background-color: #f4f4f4;
@@ -79,5 +87,25 @@
     font-size: 1.2rem;
     color: #555;
     text-align: center;
+  }
+}
+
+// Media query per schermi piccoli
+@media (max-width: 768px) {
+  .tutti-paesi-container {
+    padding: 10px;
+  }
+
+  table {
+    font-size: 0.9rem; // Riduci la dimensione del testo
+  }
+
+  table th,
+  table td {
+    padding: 8px; // Riduci il padding delle celle
+  }
+
+  .no-countries {
+    font-size: 1rem; // Riduci la dimensione del testo per il messaggio
   }
 }

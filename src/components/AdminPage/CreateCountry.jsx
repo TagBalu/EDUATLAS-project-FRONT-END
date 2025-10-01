@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import axios from "axios";
+import "../../Style/CreateCountry.scss";
 
 const CreateCountry = () => {
   const [newCountry, setNewCountry] = useState({
@@ -18,6 +19,7 @@ const CreateCountry = () => {
   const [successMessage, setSuccessMessage] = useState("");
   const [errorMessage, setErrorMessage] = useState("");
   const [isLoading, setIsLoading] = useState(false);
+  const [showStickyAlert, setShowStickyAlert] = useState(false); // Stato per l'alert sticky
 
   // Funzione per aggiornare i campi del form
   const handleChange = (e) => {
@@ -52,10 +54,13 @@ const CreateCountry = () => {
       });
       if (response.status === 201) {
         setSuccessMessage("Paese creato con successo!");
-        // Mostra un alert per notificare il successo
-        window.alert("Paese creato con successo!");
+        setShowStickyAlert(true); // Mostra l'alert sticky
 
-        window.location.reloas();
+        // Nascondi l'alert sticky dopo 5 secondi
+        setTimeout(() => {
+          setShowStickyAlert(false);
+        }, 5000);
+
         setNewCountry({
           nome: "",
           anniScuolaObbligatoria: "",
@@ -79,6 +84,13 @@ const CreateCountry = () => {
 
   return (
     <div>
+      {/* Alert sticky */}
+      {showStickyAlert && (
+        <div className="sticky-alert success-alert">
+          <p>Paese creato con successo!</p>
+        </div>
+      )}
+
       <h2>Crea un nuovo paese</h2>
       <form onSubmit={handleCreateCountry} style={{ marginBottom: "20px" }}>
         <input

@@ -70,44 +70,44 @@ const TuttiPaesi = () => {
       {successMessage && <p className="message success">{successMessage}</p>}
 
       {countries.length > 0 ? (
-        <table>
-          <thead>
-            <tr>
-              <th>Nome</th>
-              <th>Anni Scuola Obbligatoria</th>
-              <th>Scala Tipo</th>
-              <th>Durata Base (anni)</th>
-              <th>Crediti per Anno</th>
-              <th>Livello EQF</th>
-              <th>Voto A</th>
-              <th>Voto B</th>
-              <th>Voto C</th>
-              <th>Voto D/E</th>
-              <th>Voto F</th>
-              <th>Azioni</th>
-            </tr>
-          </thead>
-          <tbody>
-            {countries.map((country, index) => (
-              <tr key={country.id || index}>
-                <td>{country.nome}</td>
-                <td>{country.anniScuolaObbligatoria}</td>
-                <td>{country.scalaTipo}</td>
-                <td>{country.durataBaseanni}</td>
-                <td>{country.creditiPerAnno}</td>
-                <td>{country.livelloEQF}</td>
-                <td>{country.votoA}</td>
-                <td>{country.votoB}</td>
-                <td>{country.votoC}</td>
-                <td>{country.votoDE}</td>
-                <td>{country.votoF}</td>
-                <td>
-                  <button onClick={() => handleDeleteCountry(country.id, country.nome)}>Elimina</button>
-                </td>
+        <div className="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Nome</th>
+                <th>Anni Scuola Obbligatoria</th>
+                <th>Durata Base (anni)</th>
+                <th>Crediti per Anno</th>
+                <th>Livello EQF</th>
+                <th>Voto A</th>
+                <th>Voto B</th>
+                <th>Voto C</th>
+                <th>Voto D/E</th>
+                <th>Voto F</th>
+                <th>Azioni</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {countries.map((country, index) => (
+                <tr key={country.id || index}>
+                  <td>{country.nome}</td>
+                  <td>{country.anniScuolaObbligatoria}</td>
+                  <td>{country.durataBaseanni}</td>
+                  <td>{country.creditiPerAnno}</td>
+                  <td>{country.livelloEQF}</td>
+                  <td>{country.votoA}</td>
+                  <td>{country.votoB}</td>
+                  <td>{country.votoC}</td>
+                  <td>{country.votoDE}</td>
+                  <td>{country.votoF}</td>
+                  <td>
+                    <button onClick={() => handleDeleteCountry(country.id, country.nome)}>Elimina</button>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       ) : (
         !isLoading && <p className="no-countries">Nessun paese trovato.</p>
       )}

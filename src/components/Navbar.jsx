@@ -19,12 +19,12 @@ const Navbar = () => {
 
   // Funzione per gestire il logout
   const handleLogout = () => {
-    localStorage.removeItem("token"); // Rimuove il token di autenticazione
-    setIsLoggedIn(false); // Aggiorna lo stato
+    localStorage.removeItem("token");
+    setIsLoggedIn(false);
+    console.log("Stato isLoggedIn:", isLoggedIn); // Controlla se lo stato viene aggiornato
     alert("Sei stato disconnesso.");
-    navigate("/login"); // Reindirizza alla pagina di login
+    navigate("/login");
   };
-
   const handleHomeClick = (e) => {
     if (location.pathname === "/") {
       e.preventDefault(); // Previene la navigazione se sei già su Home
